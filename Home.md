@@ -1,6 +1,12 @@
 ## 记录
 
 ## 重要链接
+### MVP-Clean
+- [Google 官方](https://github.com/googlesamples/android-architecture/tree/todo-mvp-clean/)
+- 对上面一篇的中文解释[Android MVP-clean 基础概念的理解](https://www.jianshu.com/p/552c3a1c5fe5)
+- [3分钟理解android-architecture 之 todo-mvp-clean](https://www.jianshu.com/p/e0258ce7d392)
+- [在抛弃 MVP-Clean 后，我自主设计并开源了 Viabus 架构](https://yq.aliyun.com/articles/646281)
+- [MVP模式和Clean模式](https://www.cnblogs.com/wenjiang/p/7681349.html)
 
 ### MediaCodec
 - [解码aac文件到AudioTrack进行播放](https://github.com/taehwandev/MediaCodecExample)
