@@ -1,6 +1,23 @@
 ## 记录
 
 ## 重要链接
+### 音频增益
+- android实例:[webrtc_apm](https://github.com/xiongziliang/webrtc_apm)
+	- 结论：
+		- 提供音频增益agc、降噪ns、回声消除aec、等示例；
+		- 采样率仅支持“32000”、“16000”,且buf有指定长度，为160或者320，暂未发现支持44100hz
+		- 相关模块从webRTC中提取
+- 相关技术 **WebRTC**：
+	- webrtc是谷歌收购并开源的一个支持实时音视频对话的技术
+	- [Webrtc 研究：Android编译](https://www.jianshu.com/p/299fdd112d59) 
+	- android实例:[starrtc-android-demo](https://github.com/starrtc/starrtc-android-demo)
+
+- 相关技术 **Zoom**：
+	- 与WebRTC都属于视频会议、实时音视频通话
+	- “为什么Zoom不使用WebRTC?”
+		- Zoom Web客户端中使用“WebSockets来传输数据”
+
+
 ### MVP-Clean
 - [Google 官方](https://github.com/googlesamples/android-architecture/tree/todo-mvp-clean/)
 - 对上面一篇的中文解释[Android MVP-clean 基础概念的理解](https://www.jianshu.com/p/552c3a1c5fe5)
