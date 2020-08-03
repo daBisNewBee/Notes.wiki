@@ -1,6 +1,56 @@
 ## 记录
 
-## 重要链接
+### NEON运行无法提升效率的一些了解
+- 问题：效率无法提升，无法跑出指定的结果
+- 原因：当前CPU不支持。在Features中得到CPU特性为**AArch64**，**AArch64**是ARMv8的一种执行状态，而NEON要求为**ARMv7-A**
+
+```
+130|meizu16sPro:$ cat /proc/cpuinfo
+Processor	: AArch64 Processor rev 14 (aarch64)
+processor	: 0
+BogoMIPS	: 38.40
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop
+CPU implementer	: 0x51
+CPU architecture: 8
+CPU variant	: 0xd
+CPU part	: 0x805
+CPU revision	: 14
+
+```
+
+- 什么样的CPU架构支持**NENO**？
+        - neon：是一个指令集，需要CPU支持
+	- NEON技术仅仅适用于**ARM Cortex-A系列处理器**
+	- 而ARM Cortex-A系列处理器**基于ARMv7-A架构**
+	- **ARM Cortex-A系列处理器**：Cortex-A5, Cortex-A7，Cortex-A8, Cortex-A9, Cortex-A15
+	- [NEON简单介绍](https://www.cnblogs.com/mfrbuaa/p/4009360.html)
+
+- Android 目前支持的7种CPU架构：
+	- armeabi、armeabi-v7a、**arm64-v8a**、x86、x86_64、mips、mips64
+
+- 市场占有率：
+	- arm64-v8a: 目前主流版本
+	- armeabi-v7a: 一些老旧的手机
+	- x86 / x86_64: x86 架构的手机都会包含由 Intel 提供的称为 Houdini 的指令集动态转码工具，实现对 arm .so 的兼容，再考虑 x86 1% 以下的市场占有率，x86 相关的两个 .so 也是可以忽略的
+	- armeabi /mips / mips64: NDK 以前支持 ARMv5 (armeabi) 以及 32 位和 64 位 MIPS，但 NDK r17 已不再支持，极少用于手机可以忽。
+
+``` 
+x86 / x86_64/armeabi/mips / mips6 的架构，基本可以不不考虑了，它们的占有量应
+很少很少了，arm64-v8a作为最新一代架构，应该是目前的主流，armeabi-v7a只存在少部分
+老旧手机。
+```
+
+- 项目适配原则：
+	- 低CPU架构手机运行只适配高CPU架构的app会崩溃
+		- armeabi-v7a 手机运行 arm64-v8a的APP
+	- 高CPU架构手机运行低CPU架构的APP正常
+		- arm64-v8a 手机运行 armeabi-v7a的APP
+
+- 参考：
+	- [为何大厂APP如微信、支付宝、淘宝、手Q等只适配了armeabi-v7a/armeabi？](https://juejin.im/post/6844904148589084680)
+	- [Google解析cpu_features](https://github.com/google/cpu_features)
+	- [官网hello-neon](https://github.com/android/ndk-samples/tree/master/hello-neon) 
+
 ### 音频增益
 - android实例:[webrtc_apm](https://github.com/xiongziliang/webrtc_apm)
 	- 结论：
