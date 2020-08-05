@@ -47,9 +47,11 @@ x86 / x86_64/armeabi/mips / mips6 的架构，基本可以不不考虑了，它�
 		- arm64-v8a 手机运行 armeabi-v7a的APP
 
 - 参考：
-	- [为何大厂APP如微信、支付宝、淘宝、手Q等只适配了armeabi-v7a/armeabi？](https://juejin.im/post/6844904148589084680)
+        - [为何大厂APP如微信、支付宝、淘宝、手Q等只适配了armeabi-v7a/armeabi？](https://juejin.im/post/6844904148589084680)
 	- [Google解析cpu_features](https://github.com/google/cpu_features)
 	- [官网hello-neon](https://github.com/android/ndk-samples/tree/master/hello-neon) 
+	- [**NDK r17c** 开始取消了对 ARMv5 (armeabi)、MIPS 和 MIPS64 的支持](https://developer.android.com/ndk/downloads/revision_history)
+	- [清单，为什么armeabi设备不支持armeabi-v7a app?](https://blog.csdn.net/u011733020/article/details/84107354)
 
 ### 音频增益
 - android实例:[webrtc_apm](https://github.com/xiongziliang/webrtc_apm)
